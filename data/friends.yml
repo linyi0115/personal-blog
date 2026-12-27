@@ -1,0 +1,9 @@
+- nickname: Hugo
+  avatar: /images/friend-hugo.svg
+  url: https://gohugo.io/
+  description: 用于生成本站的静态站点工具
+
+- nickname: FixIt
+  avatar: /images/friend-fixit.svg
+  url: https://fixit.lruihao.cn/
+  description: 本站使用的 Hugo 主题

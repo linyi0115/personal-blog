@@ -1,0 +1,39 @@
+{{- define "title" -}}
+  {{- .Title -}}
+  {{- if .Site.Params.withSiteTitle }} {{ .Site.Params.titleDelimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  {{- $pages := where .Site.RegularPages "Section" "posts" -}}
+  {{- $thoughts := slice -}}
+  {{- range $pages -}}
+    {{- if or (in .Params.tags "想法") (in .Params.categories "想法") -}}
+      {{- $thoughts = $thoughts | append . -}}
+    {{- end -}}
+  {{- end -}}
+
+  <article class="page single special thoughts">
+    <div class="header">
+      <h1 class="single-title">{{ .Title }} <sup>{{ len $thoughts }}</sup></h1>
+      {{- with .Params.subtitle -}}<p class="single-subtitle">{{ . }}</p>{{- end -}}
+    </div>
+    <div class="content" id="content">
+      {{- .Content -}}
+      {{- range $thoughts.GroupByDate "2006" -}}
+        <section class="thought-year">
+          <h2>{{ .Key }}</h2>
+          <ul class="recent-posts-list">
+            {{- range .Pages -}}
+              <li class="recent-post">
+                <a href="{{ .RelPermalink }}">
+                  <span class="recent-post-title">{{ .Title }}</span>
+                  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+                </a>
+              </li>
+            {{- end -}}
+          </ul>
+        </section>
+      {{- end -}}
+    </div>
+  </article>
+{{- end -}}

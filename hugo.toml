@@ -1,0 +1,186 @@
+baseURL = "https://linyi0811.top/"
+title = "林逸的小窝"
+theme = ["FixIt"]
+defaultContentLanguage = "zh-cn"
+locale = "zh-CN"
+languageName = "简体中文"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableGitInfo = false
+enableEmoji = true
+mainSections = ["posts"]
+paginate = 10
+
+[markup]
+_merge = "shallow"
+
+[outputs]
+_merge = "shallow"
+
+[taxonomies]
+_merge = "shallow"
+
+[permalinks]
+[permalinks.page]
+posts = "/p/:slugorcontentbasename"
+
+[params]
+version = "0.4.5"
+description = "林逸的个人博客，记下技术、生活和偶尔冒出来的想法。"
+keywords = ["林逸", "博客", "Hugo"]
+defaultTheme = "dark"
+dateFormat = "2006-01-02"
+capitalizeTitles = false
+withSiteTitle = true
+titleDelimiter = "-"
+summaryPlainify = true
+
+[params.author]
+name = "林逸"
+email = ""
+link = "/"
+avatar = "/images/avatar.svg"
+
+[params.header]
+desktopMode = "sticky"
+mobileMode = "auto"
+
+[params.header.title]
+name = "林逸的小窝"
+
+[params.home]
+[params.home.profile]
+enable = true
+onlyFirstPage = true
+avatarURL = "/images/avatar.svg"
+title = "林逸的小窝"
+subtitle = "把路过的问题、做成的小事，和还没想清楚的念头，都先放在这里。"
+typeit = false
+social = true
+disclaimer = ""
+
+[params.home.posts]
+enable = true
+paginate = 5
+
+[params.social]
+GitHub = "https://github.com/linyi0115"
+Email = "mailto:hello@example.com"
+RSS = true
+
+[params.search]
+enable = true
+type = "fuse"
+placeholder = "搜索文章标题或内容……"
+
+[params.cookieconsent]
+enable = false
+
+[params.footer]
+enable = true
+copyright = true
+author = true
+since = "2026"
+license = ""
+
+[params.footer.powered]
+enable = true
+hugoLogo = true
+themeLogo = true
+
+[params.page]
+authorAvatar = true
+pageStyle = "normal"
+linkToMarkdown = false
+linkToSource = false
+linkToEdit = false
+linkToReport = false
+linkToVscode = false
+license = ""
+
+[params.page.comment]
+enable = false
+
+[params.page.toc]
+enable = true
+
+[menus]
+[[menus.main]]
+identifier = "home"
+name = "首页"
+url = "/"
+weight = 1
+[menus.main.params]
+icon = "fa-solid fa-house"
+
+[[menus.main]]
+identifier = "archives"
+name = "归档"
+url = "/archives/"
+weight = 2
+[menus.main.params]
+icon = "fa-solid fa-archive"
+
+[[menus.main]]
+identifier = "thoughts"
+name = "想法"
+url = "/thoughts/"
+weight = 3
+[menus.main.params]
+icon = "fa-regular fa-lightbulb"
+
+[[menus.main]]
+identifier = "categories"
+name = "分类"
+url = "/categories/"
+weight = 4
+[menus.main.params]
+icon = "fa-solid fa-folder-tree"
+
+[[menus.main]]
+identifier = "tags"
+name = "标签"
+url = "/tags/"
+weight = 5
+[menus.main.params]
+icon = "fa-solid fa-tags"
+
+[[menus.main]]
+identifier = "friends"
+name = "友链"
+url = "/friends/"
+weight = 6
+[menus.main.params]
+icon = "fa-solid fa-user-group"
+
+[[menus.main]]
+identifier = "navigation"
+name = "导航"
+url = "/navigation/"
+weight = 7
+[menus.main.params]
+icon = "fa-solid fa-compass"
+
+[[menus.main]]
+identifier = "changelog"
+name = "更新"
+url = "/changelog/"
+weight = 8
+[menus.main.params]
+icon = "fa-solid fa-clock-rotate-left"
+
+[[menus.main]]
+identifier = "status"
+name = "状态"
+url = "/status/"
+weight = 9
+[menus.main.params]
+icon = "fa-solid fa-signal"
+
+[[menus.main]]
+identifier = "docs"
+name = "文档"
+url = "/docs/"
+weight = 10
+[menus.main.params]
+icon = "fa-solid fa-book"
