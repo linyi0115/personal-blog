@@ -39,7 +39,7 @@ summaryPlainify = true
 name = "林逸"
 email = ""
 link = "/"
-avatar = "/images/avatar.svg"
+avatar = "/images/avatar.png"
 
 [params.header]
 desktopMode = "sticky"
@@ -52,9 +52,9 @@ name = "林逸的小窝"
 [params.home.profile]
 enable = true
 onlyFirstPage = true
-avatarURL = "/images/avatar.svg"
+avatarURL = "/images/avatar.png"
 title = "林逸的小窝"
-subtitle = "把路过的问题、做成的小事，和还没想清楚的念头，都先放在这里。"
+subtitle = "一个平平无奇的个人博客。"
 typeit = false
 social = true
 disclaimer = ""
