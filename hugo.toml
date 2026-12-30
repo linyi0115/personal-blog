@@ -64,8 +64,8 @@ enable = true
 paginate = 5
 
 [params.social]
-GitHub = "https://github.com/linyi0115"
-Email = "mailto:hello@example.com"
+GitHub = "linyi0115"
+Email = ""
 RSS = true
 
 [params.search]
