@@ -35,13 +35,23 @@
           {{- range $recent -}}
             <li class="recent-post">
               <a href="{{ .RelPermalink }}">
-                <span class="recent-post-title">
-                  {{- with .Params.weight -}}
-                    <span class="recent-post-pin" title="置顶">📌</span>
+                <span class="recent-post-main">
+                  <span class="recent-post-title">
+                    {{- with .Params.weight -}}
+                      <span class="recent-post-pin" title="置顶">📌</span>
+                    {{- end -}}
+                    {{- .Title -}}
+                  </span>
+                  {{- with .Description -}}
+                    <span class="recent-post-desc">{{ . }}</span>
                   {{- end -}}
-                  {{- .Title -}}
                 </span>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                <span class="recent-post-side">
+                  {{- with .Params.categories -}}
+                    <span class="recent-post-cat">{{ index . 0 }}</span>
+                  {{- end -}}
+                  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                </span>
               </a>
             </li>
           {{- end -}}

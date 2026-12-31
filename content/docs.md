@@ -1,15 +1,17 @@
 ---
 title: 文档
-subtitle: 怎么预览、发文和改成自己的信息。
+subtitle: 本地预览、发文和发布。
 date: 2026-12-27T15:00:00+08:00
+lastmod: 2026-12-31T12:20:00+08:00
 comment: false
 ---
 
 ## 本地预览
 
-在项目目录执行：
+这台电脑上的 Dart Sass 不在默认 PATH 里，先执行：
 
 ```powershell
+$env:Path = "$env:LOCALAPPDATA\blog-tools\dart-sass;" + $env:Path
 hugo server -D --disableFastRender
 ```
 
@@ -17,23 +19,17 @@ hugo server -D --disableFastRender
 
 ## 写一篇新文章
 
-在 `content/posts/` 新建 Markdown 文件，参考现有示例的头信息。`draft: false` 才会在正式构建时出现。
+在 `content/posts/` 新建 Markdown 文件。头信息至少要有 `title`、`date`、`slug`、`draft: false` 和 `description`。文章地址是 `/p/slug/`。
 
-想法类文章把分类或标签写成 `想法`，就会出现在想法页。
-
-## 改成你自己的站点
+## 改站点信息
 
 主要改 `hugo.toml`：
 
 - `title`、`params.author.name`
 - 首页标题和简介：`params.home.profile`
-- GitHub、邮箱：`params.social`
-- 头像：替换 `static/images/avatar.svg`
+- GitHub：`params.social`
+- 头像：替换 `static/images/avatar.png`
 
 ## 发布
 
-```powershell
-hugo
-```
-
-生成的静态文件在 `public/`，可以放到 GitHub Pages、Cloudflare Pages 或其他静态托管。
+提交后推送到 GitHub 的 `master`。Actions 会构建并发布到 GitHub Pages。
